@@ -19,29 +19,32 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       // Public site (static pages in public/site, built from the MironPay
-      // Website design): the homepage, docs, security and contracts.
+      // Website design): the homepage and docs.
       beforeFiles: [
         { source: '/', destination: '/site/index.html' },
         { source: '/docs', destination: '/site/docs.html' },
-        { source: '/security', destination: '/site/security.html' },
-        { source: '/contracts', destination: '/site/contracts.html' },
       ],
       afterFiles: [
         { source: '/app', destination: '/app/index.html' },
         { source: '/app/:path*', destination: '/app/index.html' },
-        // Beta build of the PWA (separate install, same API) for trying changes safely.
-        { source: '/app-beta', destination: '/app-beta/index.html' },
-        { source: '/app-beta/:path*', destination: '/app-beta/index.html' },
       ],
       fallback: [],
     };
   },
   async redirects() {
     return [
-      { source: '/login', destination: '/signin', permanent: true },
-      // Store is temporarily off while Store v2 is rebuilt — remove these two to bring it back.
-      { source: '/store', destination: '/dashboard', permanent: false },
-      { source: '/store/:path*', destination: '/dashboard', permanent: false },
+      // The site is only the homepage, /docs and the PWA at /app. Removed
+      // pages send their bookmarked URLs somewhere useful.
+      { source: '/security', destination: '/docs', permanent: false },
+      { source: '/contracts', destination: '/docs', permanent: false },
+      ...[
+        '/login', '/signin', '/auth', '/dashboard', '/wallet', '/token', '/settings', '/agent',
+        '/payroll', '/launchpad', '/admin', '/store', '/onboarding', '/m', '/mobile-app',
+        '/app-beta', '/leaderboard', '/invoice', '/pay',
+      ].flatMap((p) => [
+        { source: p, destination: '/app', permanent: false },
+        { source: `${p}/:path*`, destination: '/app', permanent: false },
+      ]),
     ];
   },
 };
