@@ -96,6 +96,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
           <li>MironPay sets up your wallet on Arc. Tap <strong>Enter MironPay</strong>.</li>
         </ol>
         <p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--mut);">There is no seed phrase to write down. Your sign-in plus your PIN protect the wallet.</p>
+        <p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--mut);">Your wallet is a Circle developer-controlled wallet on Arc. Its keys are held by Circle's secure infrastructure, not on your phone. MironPay asks Circle to sign only after you confirm with your PIN. There is no seed phrase or private key to export.</p>
       </section>
 
       <section id="unlock" style="display: flex; flex-direction: column; gap: 14px;">
@@ -222,7 +223,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
         <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.6;">
           <li><strong>Change PIN</strong> — needs your current PIN and a code sent to your email.</li>
           <li><strong>Two-factor authentication</strong> — add an authenticator app; after your PIN, sign-in asks for its code.</li>
-          <li><strong>Lock wallet now</strong> — freezes Send and Swap until you unlock with your PIN.</li>
+          <li><strong>Lock wallet now</strong> — locks the app until you enter your PIN.</li>
           <li><strong>Trusted devices</strong> and <strong>Login activity</strong> — the device and session you’re signed in on now. A full history across devices isn't tracked yet.</li>
         </ul>
       </section>
@@ -233,7 +234,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
         <pre style="margin: 0; padding: 16px 18px; background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; font-size: 13px; line-height: 1.6; overflow-x: auto; white-space: pre;">10 USDC   ethereum:0xRECIPIENT@5042002?value=10000000000000000000
 10 EURC   ethereum:0x89b50855aa3be2f677cd6303cec089b5f319d72a@5042002/transfer?address=0xRECIPIENT&amp;uint256=10000000
 Address   ethereum:0xRECIPIENT@5042002</pre>
-        <p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--mut);">Store orders pay through the MironPayment Router.</p>
+        <p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--mut);">Store orders pay through the <strong>MironPaymentRouter</strong> contract on Arc Testnet: <a href="https://explorer.testnet.arc.io/address/0x5717F0965Bb12b7B05BD914D8C9530e80f8BeD1a" style="word-break: break-all;">0x5717F0965Bb12b7B05BD914D8C9530e80f8BeD1a</a>. Every order gets its own deposit address (a CREATE2 deposit box); the router settles it to the store and keeps the 0.1% fee.</p>
       </section>
     </main>
   </div>
