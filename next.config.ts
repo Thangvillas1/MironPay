@@ -31,22 +31,6 @@ const nextConfig: NextConfig = {
       fallback: [],
     };
   },
-  async redirects() {
-    return [
-      // The site is only the homepage, /docs and the PWA at /app. Removed
-      // pages send their bookmarked URLs somewhere useful.
-      { source: '/security', destination: '/docs', permanent: false },
-      { source: '/contracts', destination: '/docs', permanent: false },
-      ...[
-        '/login', '/signin', '/auth', '/dashboard', '/wallet', '/token', '/settings', '/agent',
-        '/payroll', '/launchpad', '/admin', '/store', '/onboarding', '/m', '/mobile-app',
-        '/app-beta', '/leaderboard', '/invoice', '/pay',
-      ].flatMap((p) => [
-        { source: p, destination: '/app', permanent: false },
-        { source: `${p}/:path*`, destination: '/app', permanent: false },
-      ]),
-    ];
-  },
 };
 
 export default nextConfig;
